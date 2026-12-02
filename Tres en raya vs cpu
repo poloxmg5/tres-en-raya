@@ -1,0 +1,25 @@
+import random
+
+t = "1 2 3 4 5 6 7 8 9".split()
+gana = lambda p: any(t[a] == t[b] == t[c] == p for a, b, c in [(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)])
+
+while True:
+    print(f"\n {t[0]}|{t[1]}|{t[2]}\n -+-+-\n {t[3]}|{t[4]}|{t[5]}\n -+-+-\n {t[6]}|{t[7]}|{t[8]}\n")
+    pos = input("Tu turno (1-9): ")
+    if pos not in t or pos in "XO":
+        print("Casilla inválida.")
+        continue
+
+    t[int(pos) - 1] = "X"
+    if gana("X"):
+        print(f"\n {t[0]}|{t[1]}|{t[2]}\n -+-+-\n {t[3]}|{t[4]}|{t[5]}\n -+-+-\n {t[6]}|{t[7]}|{t[8]}\n\n¡Ganaste!")
+        break
+    if all(c in "XO" for c in t):
+        print("¡Empate!")
+        break
+
+    libres = [i for i, v in enumerate(t) if v not in "XO"]
+    t[random.choice(libres)] = "O"
+    if gana("O"):
+        print(f"\n {t[0]}|{t[1]}|{t[2]}\n -+-+-\n {t[3]}|{t[4]}|{t[5]}\n -+-+-\n {t[6]}|{t[7]}|{t[8]}\n\n¡Ganó la PC!")
+        break
