@@ -1,0 +1,21 @@
+t = "1 2 3 4 5 6 7 8 9".split()
+turno = "X"
+
+while True:
+    print(f"\n {t[0]}|{t[1]}|{t[2]}\n -+-+-\n {t[3]}|{t[4]}|{t[5]}\n -+-+-\n {t[6]}|{t[7]}|{t[8]}\n")
+    pos = input(f"Turno de {turno} (1-9): ")
+
+    if pos not in t or pos in "XO":
+        print("Casilla inválida.")
+        continue
+
+    t[int(pos) - 1] = turno
+
+    if any(t[a] == t[b] == t[c] for a, b, c in [(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]):
+        print(f"¡Ganó {turno}!")
+        break
+    if all(c in "XO" for c in t):
+        print("¡Empate!")
+        break
+
+    turno = "O" if turno == "X" else "X"
